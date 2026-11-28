@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-11-26",
+    "lastReviewed": "2026-11-28",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -7159,6 +7159,184 @@
         "self-host"
       ],
       "url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash"
+    },
+    {
+      "id": "gigachat-4-708b",
+      "name": "GigaChat 4 708B",
+      "provider": "Sber",
+      "released": "2026-11",
+      "license": "open",
+      "params": 708,
+      "localTier": "cluster",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-05",
+      "speed": 50,
+      "scores": {
+        "swebench": 80.89,
+        "terminalBench2": 69.66,
+        "gpqa": 82.83,
+        "hle": 23.91
+      },
+      "tags": [
+        "open-weights",
+        "reasoning",
+        "agentic-coding",
+        "moe",
+        "long-context",
+        "multilingual",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+    },
+    {
+      "id": "gigachat-4-37b",
+      "name": "GigaChat 4 37B",
+      "provider": "Sber",
+      "released": "2026-11",
+      "license": "open",
+      "params": 37,
+      "localTier": "workstation",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-05",
+      "speed": 150,
+      "scores": {
+        "swebench": 70.8,
+        "gpqa": 70.0
+      },
+      "tags": [
+        "open-weights",
+        "non-commercial",
+        "reasoning",
+        "moe",
+        "efficient",
+        "long-context",
+        "multilingual",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B"
+    },
+    {
+      "id": "daisyrose-27b",
+      "name": "DaisyRose-27B",
+      "provider": "RadixArk",
+      "released": "2026-11",
+      "license": "open",
+      "params": 27.8,
+      "localTier": "workstation",
+      "context": 262144,
+      "maxOutput": 65536,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.15,
+        "output": 1.875
+      },
+      "cutoff": "2026-05",
+      "speed": 70,
+      "scores": {
+        "gpqa": 90.7,
+        "terminalBench2": 75.5,
+        "hle": 34.3
+      },
+      "tags": [
+        "open-weights",
+        "agentic-coding",
+        "reasoning",
+        "multimodal",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/RadixArk/DaisyRose-27B"
+    },
+    {
+      "id": "mellum-2-1-thinking",
+      "name": "Mellum2.1 Thinking",
+      "provider": "JetBrains",
+      "released": "2026-10",
+      "license": "open",
+      "params": 12,
+      "localTier": "workstation",
+      "context": 131072,
+      "maxOutput": 32768,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-04",
+      "speed": 200,
+      "scores": {
+        "swebench": 47.0
+      },
+      "tags": [
+        "open-weights",
+        "coding",
+        "agentic-coding",
+        "reasoning",
+        "moe",
+        "small",
+        "efficient",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking"
+    },
+    {
+      "id": "mellum-2-1-instruct",
+      "name": "Mellum2.1 Instruct",
+      "provider": "JetBrains",
+      "released": "2026-11",
+      "license": "open",
+      "params": 12,
+      "localTier": "workstation",
+      "context": 131072,
+      "maxOutput": 32768,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": false,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-04",
+      "speed": 300,
+      "scores": {
+        "swebench": 40.4
+      },
+      "tags": [
+        "open-weights",
+        "coding",
+        "agentic-coding",
+        "moe",
+        "small",
+        "efficient",
+        "fast",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct"
     }
   ]
 }
