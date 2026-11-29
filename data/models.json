@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-11-28",
+    "lastReviewed": "2026-11-29",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -7337,6 +7337,137 @@
         "self-host"
       ],
       "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct"
+    },
+    {
+      "id": "raon-1-mini",
+      "name": "Raon-1 mini",
+      "provider": "KRAFTON",
+      "released": "2026-11",
+      "license": "open",
+      "params": 28.8,
+      "localTier": "workstation",
+      "context": 262144,
+      "maxOutput": 32768,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-05",
+      "speed": 180,
+      "scores": {
+        "aime": 96.7,
+        "gpqa": 86.0,
+        "mmluPro": 82.7
+      },
+      "tags": [
+        "open-weights",
+        "reasoning",
+        "moe",
+        "multilingual",
+        "efficient",
+        "long-context",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+    },
+    {
+      "id": "aion-1-0-instruct-2-3b",
+      "name": "Aion 1.0 Instruct 2.3B",
+      "provider": "Microsoft",
+      "released": "2026-11",
+      "license": "open",
+      "params": 2.3,
+      "localTier": "laptop",
+      "context": 32768,
+      "maxOutput": 8192,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": false,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-12",
+      "speed": 250,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "laptop",
+        "edge",
+        "on-device",
+        "small",
+        "multilingual",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B"
+    },
+    {
+      "id": "sarvam-105b-1711",
+      "name": "Sarvam-105B-1711",
+      "provider": "Sarvam AI",
+      "released": "2026-11",
+      "license": "open",
+      "params": 105,
+      "localTier": "server",
+      "context": 131072,
+      "maxOutput": 32768,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.11,
+        "output": 0.28
+      },
+      "cutoff": "2025-06",
+      "speed": 100,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "reasoning",
+        "moe",
+        "multilingual",
+        "agentic",
+        "cheap",
+        "self-host"
+      ],
+      "url": "https://www.sarvam.ai/blogs/sarvam-105b-1711"
+    },
+    {
+      "id": "munin-2-0",
+      "name": "Munin 2.0",
+      "provider": "Danish Foundation Models",
+      "released": "2026-11",
+      "license": "open",
+      "params": 120,
+      "localTier": "server",
+      "context": 131072,
+      "maxOutput": 16384,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-06",
+      "speed": 149,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "european",
+        "moe",
+        "agentic-coding",
+        "multilingual",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/danish-foundation-models/munin-2.0"
     }
   ]
 }
