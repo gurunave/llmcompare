@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-11-29",
+    "lastReviewed": "2026-11-30",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -7468,6 +7468,170 @@
         "self-host"
       ],
       "url": "https://huggingface.co/danish-foundation-models/munin-2.0"
+    },
+    {
+      "id": "step-5",
+      "name": "Step 5",
+      "provider": "StepFun",
+      "released": "2026-11",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 1000000,
+      "maxOutput": 65536,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 1.05,
+        "output": 3.0
+      },
+      "cutoff": "2026-04",
+      "speed": 80,
+      "scores": {},
+      "tags": [
+        "agentic-coding",
+        "long-horizon",
+        "long-context",
+        "multimodal",
+        "reasoning"
+      ],
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5"
+    },
+    {
+      "id": "longcat-2-5",
+      "name": "LongCat-2.5",
+      "provider": "Meituan",
+      "released": "2026-11",
+      "license": "open",
+      "params": 1600,
+      "localTier": "cluster",
+      "context": 1000000,
+      "maxOutput": 262144,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2
+      },
+      "cutoff": "2026-06",
+      "speed": 43,
+      "scores": {
+        "terminalBench2": 88.4
+      },
+      "tags": [
+        "open-weights",
+        "agentic-coding",
+        "long-horizon",
+        "long-context",
+        "multimodal",
+        "moe",
+        "cheap",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/meituan-longcat/LongCat-2.5"
+    },
+    {
+      "id": "particle-1",
+      "name": "Particle-1",
+      "provider": "Particle AI",
+      "released": "2026-10",
+      "license": "proprietary",
+      "params": 552,
+      "localTier": null,
+      "context": 1048576,
+      "maxOutput": 131072,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.25,
+        "output": 1.0
+      },
+      "cutoff": "2026-06",
+      "speed": 350,
+      "scores": {},
+      "tags": [
+        "agentic-coding",
+        "reasoning",
+        "multimodal",
+        "long-context",
+        "efficient",
+        "cheap"
+      ],
+      "url": "https://particle.ai/blog/introducing-particle-1"
+    },
+    {
+      "id": "ultramarine-1-flash",
+      "name": "Ultramarine 1 Flash",
+      "provider": "Paper Instruments",
+      "released": "2026-11",
+      "license": "proprietary",
+      "params": 320,
+      "localTier": null,
+      "context": 1048576,
+      "maxOutput": 131072,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.5
+      },
+      "cutoff": "2025-11",
+      "speed": 49,
+      "scores": {},
+      "tags": [
+        "agentic",
+        "reasoning",
+        "long-context",
+        "cheap"
+      ],
+      "url": "https://www.paperinstruments.com/blog/ultramarine"
+    },
+    {
+      "id": "lingsante-3-1-air-vl",
+      "name": "LingSante 3.1 Air VL",
+      "provider": "Ant Group",
+      "released": "2026-11",
+      "license": "open",
+      "params": 124,
+      "localTier": "server",
+      "context": 262144,
+      "maxOutput": 32768,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.06,
+        "output": 0.18
+      },
+      "cutoff": "2026-06",
+      "speed": 300,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "multimodal",
+        "reasoning",
+        "long-context",
+        "moe",
+        "cheap",
+        "efficient",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL"
     }
   ]
 }
