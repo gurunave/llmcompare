@@ -862,5 +862,17 @@
     "slidingWindow": null,
     "globalEvery": null,
     "source": "config"
+  },
+  "olmicro-2-7b": {
+    "layers": 30,
+    "kvLayers": 6,
+    "kvHeads": 8,
+    "headDim": 128,
+    "attn": "hybrid",
+    "kvLatentDim": null,
+    "activeParams": null,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "config"
   }
 }

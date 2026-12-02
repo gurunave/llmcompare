@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-01",
+    "lastReviewed": "2026-12-02",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -7734,6 +7734,175 @@
         "self-host"
       ],
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+      "id": "solar-pro-4",
+      "name": "Solar Pro 4",
+      "provider": "Upstage",
+      "released": "2026-08",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 524288,
+      "maxOutput": 131072,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2
+      },
+      "cutoff": "2026-02",
+      "speed": 67,
+      "scores": {
+        "aaIndex": 42
+      },
+      "tags": [
+        "reasoning",
+        "agentic",
+        "long-context",
+        "cheap",
+        "enterprise"
+      ],
+      "url": "https://artificialanalysis.ai/articles/upstage-solar-pro-4"
+    },
+    {
+      "id": "flint-1-0",
+      "name": "Flint 1.0",
+      "provider": "Recursive",
+      "released": "2026-10",
+      "license": "open",
+      "params": 39.8,
+      "localTier": "workstation",
+      "context": 262144,
+      "maxOutput": 65536,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-06",
+      "speed": 125,
+      "scores": {
+        "swebench": 74.2,
+        "terminalBench2": 54.9
+      },
+      "tags": [
+        "open-weights",
+        "coding",
+        "agentic-coding",
+        "reasoning",
+        "moe",
+        "efficient",
+        "fast",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/RecursiveSI/flint"
+    },
+    {
+      "id": "glm-5-4",
+      "name": "GLM-5.4",
+      "provider": "Zhipu",
+      "released": "2026-11",
+      "license": "proprietary",
+      "params": 750,
+      "localTier": null,
+      "context": 1048576,
+      "maxOutput": 128000,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 1.4,
+        "output": 4.4
+      },
+      "cutoff": "2025-11",
+      "speed": 200,
+      "scores": {},
+      "tags": [
+        "agentic-coding",
+        "multimodal",
+        "reasoning",
+        "long-context",
+        "frontier"
+      ],
+      "url": "https://www.marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer/"
+    },
+    {
+      "id": "olmicro-2-7b",
+      "name": "Olmicro 2.7B Base",
+      "provider": "Allen AI",
+      "released": "2026-11",
+      "license": "open",
+      "params": 2.69,
+      "localTier": "laptop",
+      "context": 65536,
+      "maxOutput": 8192,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": false,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-12",
+      "speed": 250,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "fully-open",
+        "base-model",
+        "research",
+        "laptop",
+        "small",
+        "efficient",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/allenai/olmicro-2.7b-base"
+    },
+    {
+      "id": "flint-1-1",
+      "name": "Flint 1.1",
+      "provider": "Recursive",
+      "released": "2026-12",
+      "license": "open",
+      "params": 39.8,
+      "localTier": "workstation",
+      "context": 262144,
+      "maxOutput": 65536,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-06",
+      "speed": 125,
+      "scores": {
+        "swebench": 76.6,
+        "terminalBench2": 64.5
+      },
+      "tags": [
+        "open-weights",
+        "coding",
+        "agentic-coding",
+        "reasoning",
+        "moe",
+        "efficient",
+        "fast",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/RecursiveSI/flint-v1.1"
     }
   ]
 }
