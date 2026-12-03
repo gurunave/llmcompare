@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-02",
+    "lastReviewed": "2026-12-03",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -7903,6 +7903,146 @@
         "self-host"
       ],
       "url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+    },
+    {
+      "id": "ernie-5-5-flash-preview",
+      "name": "ERNIE 5.5 Flash Preview",
+      "provider": "Baidu",
+      "released": "2026-11",
+      "license": "open",
+      "params": 280,
+      "localTier": "cluster",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.28,
+        "output": 1.13
+      },
+      "cutoff": "2026-06",
+      "speed": 177,
+      "scores": {
+        "aaIndex": 31
+      },
+      "tags": [
+        "open-weights",
+        "agentic-coding",
+        "reasoning",
+        "long-context",
+        "moe",
+        "cheap",
+        "preview"
+      ],
+      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-FP8"
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "provider": "MiniMax",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": 2740,
+      "localTier": null,
+      "context": 1048576,
+      "maxOutput": 262144,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.8,
+        "output": 3.1
+      },
+      "cutoff": "2026-06",
+      "speed": 100,
+      "scores": {},
+      "tags": [
+        "agentic-coding",
+        "multimodal",
+        "reasoning",
+        "long-context",
+        "moe",
+        "frontier"
+      ],
+      "url": "https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come"
+    },
+    {
+      "id": "molmo-3-8b",
+      "name": "Molmo 3 8B",
+      "provider": "Allen AI",
+      "released": "2026-12",
+      "license": "open",
+      "params": 8.7,
+      "localTier": "laptop",
+      "context": 32768,
+      "maxOutput": 8192,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": false,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2024-12",
+      "speed": 200,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "multimodal",
+        "vision",
+        "3d-grounding",
+        "robotics",
+        "research",
+        "laptop",
+        "small",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/allenai/Molmo3-8B"
+    },
+    {
+      "id": "molmo-3-4b",
+      "name": "Molmo 3 4B",
+      "provider": "Allen AI",
+      "released": "2026-12",
+      "license": "open",
+      "params": 5,
+      "localTier": "laptop",
+      "context": 32768,
+      "maxOutput": 8192,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": false,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-03",
+      "speed": 220,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "multimodal",
+        "vision",
+        "3d-grounding",
+        "robotics",
+        "research",
+        "laptop",
+        "edge",
+        "small",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/allenai/Molmo3-4B"
     }
   ]
 }

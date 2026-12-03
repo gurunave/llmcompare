@@ -874,5 +874,29 @@
     "slidingWindow": null,
     "globalEvery": null,
     "source": "config"
+  },
+  "molmo-3-8b": {
+    "layers": 36,
+    "kvLayers": 36,
+    "kvHeads": 8,
+    "headDim": 128,
+    "attn": "gqa",
+    "kvLatentDim": null,
+    "activeParams": null,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "estimated"
+  },
+  "molmo-3-4b": {
+    "layers": 36,
+    "kvLayers": 36,
+    "kvHeads": 8,
+    "headDim": 128,
+    "attn": "gqa",
+    "kvLatentDim": null,
+    "activeParams": null,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "estimated"
   }
 }
