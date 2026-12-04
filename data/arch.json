@@ -898,5 +898,41 @@
     "slidingWindow": null,
     "globalEvery": null,
     "source": "estimated"
+  },
+  "qwen4-35b-a3b": {
+    "layers": 40,
+    "kvLayers": 10,
+    "kvHeads": 2,
+    "headDim": 256,
+    "attn": "hybrid",
+    "kvLatentDim": null,
+    "activeParams": 3,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "config"
+  },
+  "prelude-9b-base": {
+    "layers": 36,
+    "kvLayers": 36,
+    "kvHeads": 8,
+    "headDim": 128,
+    "attn": "gqa",
+    "kvLatentDim": null,
+    "activeParams": null,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "config"
+  },
+  "minicpm5-15b-a2-5b": {
+    "layers": 28,
+    "kvLayers": 28,
+    "kvHeads": 8,
+    "headDim": 128,
+    "attn": "gqa",
+    "kvLatentDim": null,
+    "activeParams": 2.5,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "estimated"
   }
 }
