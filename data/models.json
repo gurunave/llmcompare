@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-04",
+    "lastReviewed": "2026-12-05",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -8215,6 +8215,281 @@
         "self-host"
       ],
       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+    },
+    {
+      "id": "molmoweb2-27b",
+      "name": "MolmoWeb2 27B",
+      "provider": "Allen AI",
+      "released": "2026-12",
+      "license": "open",
+      "params": 27,
+      "localTier": "workstation",
+      "context": 65536,
+      "maxOutput": 8192,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-12",
+      "speed": 70,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "fully-open",
+        "computer-use",
+        "agentic",
+        "vision",
+        "research",
+        "workstation",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/allenai/molmoweb2_27B"
+    },
+    {
+      "id": "molmoweb2-9b",
+      "name": "MolmoWeb2 9B",
+      "provider": "Allen AI",
+      "released": "2026-12",
+      "license": "open",
+      "params": 9,
+      "localTier": "laptop",
+      "context": 65536,
+      "maxOutput": 8192,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-12",
+      "speed": 150,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "fully-open",
+        "computer-use",
+        "agentic",
+        "vision",
+        "research",
+        "laptop",
+        "small",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/allenai/molmoweb2_9B"
+    },
+    {
+      "id": "molmoweb2-4b",
+      "name": "MolmoWeb2 4B",
+      "provider": "Allen AI",
+      "released": "2026-12",
+      "license": "open",
+      "params": 4,
+      "localTier": "laptop",
+      "context": 65536,
+      "maxOutput": 8192,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-12",
+      "speed": 220,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "fully-open",
+        "computer-use",
+        "agentic",
+        "vision",
+        "research",
+        "laptop",
+        "edge",
+        "small",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/allenai/molmoweb2_4B"
+    },
+    {
+      "id": "dr-tulu2-4b",
+      "name": "DR-Tulu2-4B",
+      "provider": "Allen AI",
+      "released": "2026-12",
+      "license": "open",
+      "params": 4,
+      "localTier": "laptop",
+      "context": 65536,
+      "maxOutput": 8192,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-12",
+      "speed": 220,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "fully-open",
+        "agentic",
+        "rag",
+        "research",
+        "laptop",
+        "edge",
+        "small",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/allenai/DR-Tulu2-4B"
+    },
+    {
+      "id": "sov-omni-1-mini",
+      "name": "SOV-Omni-1-Mini",
+      "provider": "Salesforce",
+      "released": "2026-12",
+      "license": "open",
+      "params": 31.4,
+      "localTier": "workstation",
+      "context": 262144,
+      "maxOutput": 32768,
+      "modalities": [
+        "text",
+        "audio"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-01",
+      "speed": 80,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "audio",
+        "agentic",
+        "enterprise",
+        "workstation",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/Salesforce/SOV-Omni-1-Mini"
+    },
+    {
+      "id": "sage-s2-1-flash",
+      "name": "Sage S2.1 Flash",
+      "provider": "Shanghai AI Lab",
+      "released": "2026-11",
+      "license": "open",
+      "params": 321,
+      "localTier": "cluster",
+      "context": 1048576,
+      "maxOutput": 131072,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-05",
+      "speed": 50,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "multimodal",
+        "moe",
+        "reasoning",
+        "agentic",
+        "long-context",
+        "research",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/internlm/Sage-S2.1-Flash"
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "provider": "DeepSeek",
+      "released": "2026-10",
+      "license": "open",
+      "params": 552,
+      "localTier": "cluster",
+      "context": 1048576,
+      "maxOutput": 384000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.22,
+        "output": 0.66
+      },
+      "cutoff": "2026-06",
+      "speed": 170,
+      "scores": {
+        "hle": 42.6,
+        "aaIndex": 32
+      },
+      "tags": [
+        "open-weights",
+        "agentic-coding",
+        "reasoning",
+        "multimodal",
+        "long-context",
+        "cheap"
+      ],
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "id": "mistral-medium-3-5",
+      "name": "Mistral Medium 3.5",
+      "provider": "Mistral",
+      "released": "2026-04",
+      "license": "open",
+      "params": 128,
+      "localTier": "server",
+      "context": 256000,
+      "maxOutput": 32768,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5
+      },
+      "cutoff": "2025-10",
+      "speed": 80,
+      "scores": {
+        "swebench": 77.6
+      },
+      "tags": [
+        "open-weights",
+        "european",
+        "agentic-coding",
+        "reasoning",
+        "multimodal",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
     }
   ]
 }
