@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 244 models across 54 providers — 157 of them open-weights,
+speed and context, for 246 models across 56 providers — 159 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 244 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 246 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -310,6 +310,28 @@ pass, so every number above traces through secondary aggregator summaries.
 Cross-check all of the above against Xiaomi's primary sources on the next
 review, and reconsider adding UltraSpeed and the distill once their specs
 firm up.
+
+`infix-v1-base` (InfiX, added 2026-12-06, released 2026-12-01 and missed by the
+prior reviews) and `yuan-3-0-ultra` (YuanLab.ai, added 2026-12-06, a backfill of
+its 2026-03-04 release) both ship with no benchmark scores. InfiX-V1 Base is an
+MIT-licensed pretrained (non-chat) MoE checkpoint - 209B total/14B active, 256K
+context extendable to 1M - whose only published comparisons are pretraining
+evals against other base models; the post-trained `InfiX-V1-preview` its report
+describes has no confirmed weights or API yet and was left out. Yuan3.0 Ultra's
+published tables cover enterprise evals this catalog doesn't track (RAG,
+summarization, Spider/BIRD text-to-SQL). For both, `maxOutput`, `cutoff` and
+`speed` are estimates (none published), and neither has an `arch` entry: the
+InfiX report gives 40 layers in 10 blocks of three 512-window layers plus one
+full-attention layer, but its head counts were not readable, and Yuan's layer
+count was not found. Yuan3.0 Ultra's `license: open` rests on the lab's "100%
+open source" announcement rather than a licence name read from the model card.
+`huggingface.co`, `arxiv.org`, `infix.io` and every release tracker were blocked
+by the egress proxy on this pass, so every number traces through search
+summaries. Cross-check both against their model cards on the next review. Also
+left out this pass: Google's `gemini-4-live` and `gemini-4-live-translate`
+(released 2026-12-02; real-time voice models whose base pricing sources
+disagree - $3/$12 vs ~$0.75 input) and NVIDIA's Nemotron 4 family (announced
+2026-12-01, but Super is slated for early 2027 and no weights were confirmed).
 
 ## Design notes
 
