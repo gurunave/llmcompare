@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-06",
+    "lastReviewed": "2026-12-07",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -8550,6 +8550,115 @@
         "self-host"
       ],
       "url": "https://huggingface.co/YuanLabAI/Yuan3.0-Ultra"
+    },
+    {
+      "id": "nemotron-labs-dory-1-0-4b",
+      "name": "Nemotron Labs Dory 1.0 4B",
+      "provider": "NVIDIA",
+      "released": "2026-10",
+      "license": "open",
+      "params": 4,
+      "localTier": "laptop",
+      "context": 262144,
+      "maxOutput": 32768,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-12",
+      "speed": 150,
+      "scores": {
+        "swebench": 61.8,
+        "gpqa": 72.2,
+        "terminalBench2": 22.2
+      },
+      "tags": [
+        "open-weights",
+        "reasoning",
+        "looped",
+        "research",
+        "laptop",
+        "edge",
+        "small",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+    },
+    {
+      "id": "apertus-1-5-70b",
+      "name": "Apertus 1.5 70B",
+      "provider": "Swiss AI",
+      "released": "2026-07",
+      "license": "open",
+      "params": 70,
+      "localTier": "server",
+      "context": 262144,
+      "maxOutput": 8192,
+      "modalities": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-06",
+      "speed": 60,
+      "scores": {
+        "mmluPro": 56.4
+      },
+      "tags": [
+        "open-weights",
+        "fully-open",
+        "multilingual",
+        "european",
+        "multimodal",
+        "reasoning",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-70B"
+    },
+    {
+      "id": "apertus-1-5-8b",
+      "name": "Apertus 1.5 8B",
+      "provider": "Swiss AI",
+      "released": "2026-07",
+      "license": "open",
+      "params": 8,
+      "localTier": "laptop",
+      "context": 262144,
+      "maxOutput": 8192,
+      "modalities": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-06",
+      "speed": 150,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "fully-open",
+        "multilingual",
+        "european",
+        "multimodal",
+        "reasoning",
+        "laptop",
+        "small",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B"
     }
   ]
 }

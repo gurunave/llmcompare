@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 246 models across 56 providers — 159 of them open-weights,
+speed and context, for 249 models across 56 providers — 162 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 246 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 249 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -332,6 +332,26 @@ left out this pass: Google's `gemini-4-live` and `gemini-4-live-translate`
 (released 2026-12-02; real-time voice models whose base pricing sources
 disagree - $3/$12 vs ~$0.75 input) and NVIDIA's Nemotron 4 family (announced
 2026-12-01, but Super is slated for early 2027 and no weights were confirmed).
+
+`nemotron-labs-dory-1-0-4b` (NVIDIA, added 2026-12-07, a backfill of its
+2026-10-16 release), `apertus-1-5-70b` and `apertus-1-5-8b` (Swiss AI, added
+2026-12-07, backfills of their 2026-07-24 release) were all missed by earlier
+reviews. Dory is a looped (latent-recurrent) normalized-GPT whose recurrent block
+runs 1-4 times per token; its `swebench` (61.8), `gpqa` (72.2) and
+`terminalBench2` (22.2, Terminal-Bench 2.1) are NVIDIA's own four-loop figures
+from the model card. It has no `arch` entry: secondary sources disagree on its
+layer layout (8+20+8 vs 16+40+16) and the config could not be read. Apertus
+1.5 is continued pretraining of Apertus 1.0 with image and (experimental) audio
+input, a thinking mode and 262K context, under Apache 2.0. Only the 70B's
+`mmluPro` (56.4) is recorded; the report's GPQA/AIME table had an ambiguous
+thinking-on/off column layout and was left out. Both Apertus `arch` entries are
+the 1.0 configs carried over and marked `estimated`. For all three, `maxOutput`,
+`cutoff` and `speed` are estimates. `huggingface.co`, `arxiv.org` and every
+release tracker were blocked by the egress proxy again, so every number traces
+through search summaries; cross-check against the model cards on the next
+review. Also seen but left out: BharatGen's Param2-17B-A2.4B (Feb 2026, a
+non-commercial early post-training checkpoint) and "abliterated" community
+fine-tunes listed by aggregators as December releases.
 
 ## Design notes
 

@@ -934,5 +934,29 @@
     "slidingWindow": null,
     "globalEvery": null,
     "source": "estimated"
+  },
+  "apertus-1-5-70b": {
+    "layers": 80,
+    "kvLayers": 80,
+    "kvHeads": 8,
+    "headDim": 128,
+    "attn": "gqa",
+    "kvLatentDim": null,
+    "activeParams": null,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "estimated"
+  },
+  "apertus-1-5-8b": {
+    "layers": 32,
+    "kvLayers": 32,
+    "kvHeads": 8,
+    "headDim": 128,
+    "attn": "gqa",
+    "kvLatentDim": null,
+    "activeParams": null,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "estimated"
   }
 }
