@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 249 models across 56 providers — 162 of them open-weights,
+speed and context, for 250 models across 56 providers — 162 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 249 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 250 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -352,6 +352,32 @@ through search summaries; cross-check against the model cards on the next
 review. Also seen but left out: BharatGen's Param2-17B-A2.4B (Feb 2026, a
 non-commercial early post-training checkpoint) and "abliterated" community
 fine-tunes listed by aggregators as December releases.
+
+`gemini-4-live` (Google, added 2026-12-08, released 2026-12-02) was held back on
+the 2026-12-06 pass because its pricing looked contradictory ($3/$12 vs ~$0.75
+input). The two figures turn out to be different modalities on one price sheet:
+text is $0.75 input / $4.50 output (recorded here, as for every other entry),
+audio is $3 / $12, and image/video input is $1, with thinking tokens billed as
+text output. It is a developer-preview real-time voice model with a single
+endpoint and low/medium/high thinking levels; `context` (131,072) and
+`maxOutput` (65,536) are from the AI Studio model page and the Gemini 4 Audio
+model card. No scores are recorded: Google's headline figure is Tau Voice v2
+(79.6, high thinking), which this catalog doesn't track. `cutoff` is an
+estimate - two write-ups quote January 2025 from the model card, which is
+implausibly early for the Gemini 4 generation and could not be read directly -
+and `speed` is a placeholder, since only time-to-first-audio (0.39s) is
+published. Its sibling `gemini-4-live-translate` ($3.50 / $21 per 1M audio
+tokens) is a speech-to-speech translation model rather than a general LLM and
+stays out. Also seen but left out this pass: Google DeepMind's CellGemma E4B
+(2026-12-01, an Apache-2.0 single-cell biology model built on Gemma 4 E4B with
+a gene-symbol vocabulary and a 16K context, not a general-purpose LLM); a "GLM
+5.3 Flash Cybersecurity (HeimdaLLM)" listing dated 2026-12-08 that appears on a
+single aggregator only and in nothing from Z.ai; IBM's Granite Docling V2
+(document conversion) and Cohere's Transcribe 2 (speech recognition); and Grok
+4.8, which is still in limited testing with no API model ID, price or context
+published. Every primary source (deepmind.google, ai.google.dev) and release
+tracker was blocked by the egress proxy again, so all of the above traces
+through search summaries.
 
 ## Design notes
 
