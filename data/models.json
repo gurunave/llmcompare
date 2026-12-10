@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-08",
+    "lastReviewed": "2026-12-10",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -8692,6 +8692,110 @@
         "preview"
       ],
       "url": "https://deepmind.google/models/model-cards/gemini-4-audio/"
+    },
+    {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "provider": "Meta",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 1048576,
+      "maxOutput": 524288,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.07,
+        "output": 0.35
+      },
+      "cutoff": "2026-06",
+      "speed": 220,
+      "scores": {
+        "aaIndex": 41
+      },
+      "tags": [
+        "fast",
+        "cheap",
+        "multimodal",
+        "long-context",
+        "agentic",
+        "coding"
+      ],
+      "url": "https://research.meta.ai/blog/muse-ember-1-1"
+    },
+    {
+      "id": "solar-mini-4-5",
+      "name": "Solar Mini 4.5",
+      "provider": "Upstage",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": 34,
+      "localTier": null,
+      "context": 524288,
+      "maxOutput": 131072,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.1,
+        "output": 0.4
+      },
+      "cutoff": "2026-06",
+      "speed": 150,
+      "scores": {},
+      "tags": [
+        "moe",
+        "reasoning",
+        "agentic",
+        "coding",
+        "long-context",
+        "cheap",
+        "enterprise"
+      ],
+      "url": "https://www.upstage.ai/blog/en/solar-mini-4-5"
+    },
+    {
+      "id": "nanbeige4-3-3b",
+      "name": "Nanbeige4.3-3B",
+      "provider": "Nanbeige",
+      "released": "2026-12",
+      "license": "open",
+      "params": 4.2,
+      "localTier": "laptop",
+      "context": 524288,
+      "maxOutput": 32768,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-06",
+      "speed": 150,
+      "scores": {
+        "gpqa": 89.4
+      },
+      "tags": [
+        "open-weights",
+        "reasoning",
+        "looped",
+        "agentic",
+        "small",
+        "edge",
+        "long-context",
+        "laptop",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
     }
   ]
 }

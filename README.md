@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 250 models across 56 providers — 162 of them open-weights,
+speed and context, for 253 models across 57 providers — 163 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 250 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 253 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -378,6 +378,36 @@ single aggregator only and in nothing from Z.ai; IBM's Granite Docling V2
 published. Every primary source (deepmind.google, ai.google.dev) and release
 tracker was blocked by the egress proxy again, so all of the above traces
 through search summaries.
+
+`muse-ember-1-1` (Meta, added 2026-12-10, released 2026-12-08), `solar-mini-4-5`
+(Upstage, added 2026-12-10, a backfill of its 2026-12-03 general release) and
+`nanbeige4-3-3b` (Nanbeige, added 2026-12-10, open weights released 2026-12-09).
+Muse Ember 1.1 is a refresh of `muse-ember-1-0` about 30% cheaper per token
+($0.07 / $0.35); its `aaIndex` (41) is Artificial Analysis's figure, five points
+above 1.0's 36 on the same scale. Artificial Analysis also lists Terminal-Bench
+4.1 and HLE-Diamond figures, which this catalog doesn't track. `context` and
+`maxOutput` are OpenRouter's listing (a 944K output figure elsewhere traces to
+1.0 pages), `speed` (220) is OpenRouter/ModelGrep throughput, not a Meta figure,
+and `modalities` and `cutoff` are carried over from 1.0. Solar Mini 4.5 is an
+API-only MoE (34B total / ~3B active, 512K context) whose weights are not
+public, so it is `proprietary` with no `arch`. `pricing` is the $0.10 / $0.40
+list price; a 90% launch discount runs to 2026-12-15. No scores are recorded:
+Upstage quotes an Artificial Analysis index of 24.45, but no AA page confirms
+it or which index version it is on. `maxOutput` (128K) comes from a single
+aggregator, and `cutoff` and `speed` are estimates. Its predecessor Solar Mini
+4 (2026-09-30) is still not catalogued. Nanbeige4.3-3B is an Apache-2.0 looped
+transformer (4.17B total, 3B non-embedding) distilled from Nanbeige4.3-33B,
+with a 512K context. Only the model card's `gpqa` (89.4, self-reported) is
+recorded. Artificial Analysis scores it 15, the top open-weights model under
+20B, but that is on Intelligence Index v5, not the v4.1 this catalog tracks.
+Its `maxOutput`, `cutoff` and `speed` are estimates. It has no `arch` entry
+because the loop layout could not be read. Also seen but left out: Weight Space
+Labs' Theta (2026-12-08, a model trained on other models' weights rather than a
+general LLM); Moonshot's "Kimi K3.1 Pro Cyber", which appears on one aggregator
+only; and Grok 4.8, which still has no API release. `huggingface.co`,
+`artificialanalysis.ai`, `dev.meta.ai`, `console.upstage.ai` and every release
+tracker were blocked by the egress proxy, so all of the above traces through
+search summaries.
 
 ## Design notes
 
