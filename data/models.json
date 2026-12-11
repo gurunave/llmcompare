@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-10",
+    "lastReviewed": "2026-12-11",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -8796,6 +8796,81 @@
         "self-host"
       ],
       "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+    },
+    {
+      "id": "command-a-plus",
+      "name": "Command A+",
+      "provider": "Cohere",
+      "released": "2026-05",
+      "license": "open",
+      "params": 218,
+      "localTier": "server",
+      "context": 131072,
+      "maxOutput": 65536,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.5
+      },
+      "cutoff": "2026-01",
+      "speed": 90,
+      "scores": {
+        "gpqa": 76.1,
+        "hle": 12.0
+      },
+      "tags": [
+        "open-weights",
+        "moe",
+        "enterprise",
+        "rag",
+        "reasoning",
+        "multimodal",
+        "self-host"
+      ],
+      "url": "https://docs.cohere.com/docs/command-a-plus"
+    },
+    {
+      "id": "gemma-4-12b",
+      "name": "Gemma 4 12B",
+      "provider": "Google",
+      "released": "2026-06",
+      "license": "open",
+      "params": 12,
+      "localTier": "laptop",
+      "context": 262144,
+      "maxOutput": 32768,
+      "modalities": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2025-01",
+      "speed": 120,
+      "scores": {
+        "gpqa": 78.8,
+        "aime": 77.5,
+        "livecodebench": 72.0,
+        "mmluPro": 77.2
+      },
+      "tags": [
+        "open-weights",
+        "self-host",
+        "multimodal",
+        "reasoning",
+        "laptop",
+        "on-device",
+        "fully-open"
+      ],
+      "url": "https://huggingface.co/google/gemma-4-12B-it"
     }
   ]
 }
