@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 255 models across 57 providers — 165 of them open-weights,
+speed and context, for 256 models across 57 providers — 165 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 255 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 256 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -431,6 +431,20 @@ and `speed` is an estimate. Neither has an `arch` entry. Also checked but left o
 2026-12-11 gateway listing is the already catalogued November model; and Grok
 4.8, which still has no API release. `huggingface.co`, `cohere.com` and every
 release tracker were blocked by the egress proxy, so all of the above traces
+through search summaries.
+
+`gpt-6-3-astra` (OpenAI, added 2026-12-12, released 2026-12-11) is the
+successor to GPT-6.2 Astra. It is available in ChatGPT, Codex and the API as
+`gpt-6.3-astra`, and it is the first Astra model with native audio and video
+perception. `pricing` stays at $8 / $40, the same as GPT-6.2 Astra. Prompts
+over 272K input tokens are billed at $16 / $60, which the flat field does not
+capture. `context` (1.05M total, 922K max input) and `maxOutput` (128K) come
+from aggregator listings. `gpqa` (96.6) comes from a single aggregator and has
+not been checked against OpenAI's launch table. `cutoff` and `speed` carry
+over GPT-6.2 Astra's values as estimates. Also checked this pass, and nothing
+new was found: Moonshot's Kimi K3.1 Pro Cyber and Google's Nano Banana 3 and
+`gemini-transcribe-1` were already reviewed and left out. `llmgateway.io`
+and `flaviocopes.com` were blocked by the egress proxy, so this entry traces
 through search summaries.
 
 ## Design notes

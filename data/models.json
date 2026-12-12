@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-11",
+    "lastReviewed": "2026-12-12",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -8871,6 +8871,40 @@
         "fully-open"
       ],
       "url": "https://huggingface.co/google/gemma-4-12B-it"
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 1050000,
+      "maxOutput": 128000,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 8,
+        "output": 40
+      },
+      "cutoff": "2026-06",
+      "speed": 55,
+      "scores": {
+        "gpqa": 96.6
+      },
+      "tags": [
+        "frontier",
+        "agentic-coding",
+        "reasoning",
+        "multimodal"
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
     }
   ]
 }
