@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 256 models across 57 providers — 165 of them open-weights,
+speed and context, for 258 models across 58 providers — 166 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 256 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 258 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -446,6 +446,34 @@ new was found: Moonshot's Kimi K3.1 Pro Cyber and Google's Nano Banana 3 and
 `gemini-transcribe-1` were already reviewed and left out. `llmgateway.io`
 and `flaviocopes.com` were blocked by the egress proxy, so this entry traces
 through search summaries.
+
+`inkling-2-mini-base` (Thinking Machines, added 2026-12-13, released
+2026-12-11) and `subq-savant-1-4` (Subquadratic, added 2026-12-13, a backfill
+of its 2026-12-02 public launch, missed by earlier runs). Inkling 2 Mini Base
+is the Apache-2.0 pretrained checkpoint behind `inkling-2-mini` (26.4B total,
+5.4B active with looping), with text and image input and a 512K training
+context. It has no chat template, post-training or reasoning, and is meant for
+research and fine-tuning. No scores are recorded. `maxOutput` follows the
+instruct model, and `cutoff` and `speed` are carried over from it as
+estimates. SubQ Savant 1.4 is the first catalogued model from Subquadratic, a
+new provider. It is an API-only reasoning model on Subquadratic Sparse
+Attention, with a 4M-token (4,194,304) window shared by input and output, and
+it takes image and PDF input. `pricing` is the $0.10 / $0.50 list rate (cached
+input $0.01); one listing says it was free during the December preview.
+`gpqa` (92.4) is vendor-reported from Subquadratic's own harness and has not
+been reproduced. Its headline RULER (92.6 at 4M) and AA-LCR (84.5) figures are
+on evals this catalog doesn't track. `cutoff` (not stated) and `speed` are
+estimates. Time to first token is about 10s at 1M and 45s at 4M tokens.
+Neither has an `arch` entry. Also seen but left out this pass: OpenThai 2.1
+Bolt 74B-A9B and OpenThai 2.2 (iApp's Thai fine-tunes of Nemotron 3.5 Bolt and
+Qwen4-35B-A3B); Nemotron 3.5 Bolt 74B-A9B itself, which is still to be
+verified for a later pass; decision models that generate no text (Nace's Drex
+Max v2, Morph's Prism, SubQ Snap 1.3, Cloudflare's Clef 2); speech, image and
+video models (Inworld TTS-2, Fish Audio S3 Pro, HappyWan); OpenCode's stealth
+"Tinsel Alpha"; and more abliterated or uncensored community fine-tunes.
+Specs come from the models.dev registry on GitHub, which cites the vendor
+pages. `huggingface.co`, `openrouter.ai`, `models.dev` and the release trackers
+were blocked by the egress proxy, so nothing was checked against a primary page.
 
 ## Design notes
 

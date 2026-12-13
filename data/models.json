@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-12",
+    "lastReviewed": "2026-12-13",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -8905,6 +8905,70 @@
         "multimodal"
       ],
       "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "id": "inkling-2-mini-base",
+      "name": "Inkling 2 Mini Base",
+      "provider": "Thinking Machines",
+      "released": "2026-12",
+      "license": "open",
+      "params": 26.4,
+      "localTier": "workstation",
+      "context": 524288,
+      "maxOutput": 65536,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": false,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-08",
+      "speed": 150,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "base-model",
+        "moe",
+        "multimodal",
+        "research",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+    },
+    {
+      "id": "subq-savant-1-4",
+      "name": "SubQ Savant 1.4",
+      "provider": "Subquadratic",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 4194304,
+      "maxOutput": 4194304,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5
+      },
+      "cutoff": "2026-06",
+      "speed": 60,
+      "scores": {
+        "gpqa": 92.4
+      },
+      "tags": [
+        "long-context",
+        "reasoning",
+        "cheap",
+        "multimodal"
+      ],
+      "url": "https://docs.subq.ai/using-the-api/models/"
     }
   ]
 }
