@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 258 models across 58 providers — 166 of them open-weights,
+speed and context, for 259 models across 58 providers — 167 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 258 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 259 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -474,6 +474,26 @@ video models (Inworld TTS-2, Fish Audio S3 Pro, HappyWan); OpenCode's stealth
 Specs come from the models.dev registry on GitHub, which cites the vendor
 pages. `huggingface.co`, `openrouter.ai`, `models.dev` and the release trackers
 were blocked by the egress proxy, so nothing was checked against a primary page.
+
+`deepseek-v4-1-flash-1214` (DeepSeek, added 2026-12-14, released 2026-12-14)
+is the December update of DeepSeek V4.1 Flash, MIT-licensed with weights on
+Hugging Face. It adds parallel tool calls and better long-horizon computer use.
+The API alias `deepseek-flash`, and the retired `deepseek-v4-flash` names, now
+route to it. `pricing` stays at the existing Flash rate carried by
+`deepseek-v4-1-flash-1017`. `params`, `context`, `maxOutput`, `cutoff` and
+`speed` are also carried over from 1017, so `cutoff` and `speed` remain
+estimates. No scores are recorded. The model card's figures (Terminal-Bench
+4.1 at 61.1, Terminal-Bench Science 0.1 at 46.5, OSWorld 2.1 at 83.3,
+SWE-sweep, THU-ResearchMath) are on versions or evals this catalog doesn't
+track. One aggregator lists a $0.018 input rate, which looks like a cache-hit
+price, so it was not used. It has no `arch` entry, the same as 1017. Also seen
+but left out this pass: MiniMax-M4-Highspeed (2026-12-14), a faster serving
+tier of `minimax-m4` with the same model and performance; healthcare
+configurations of GPT-6.3 Astra, GPT-6.1 Terra and GPT-6 Luna; Venice's
+abliterated Kimi K3.1 Pro; Kling 4.0 video and image models; and Nemotron 3.5
+Bolt 74B-A9B, which is still unverified. `api-docs.deepseek.com` and
+`openrouter.ai` were blocked by the egress proxy, so specs come from the
+models.dev registry on GitHub and search summaries of DeepSeek's release note.
 
 ## Design notes
 
