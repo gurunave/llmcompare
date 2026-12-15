@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-14",
+    "lastReviewed": "2026-12-15",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -9001,6 +9001,134 @@
         "multimodal"
       ],
       "url": "https://docs.subq.ai/using-the-api/models/"
+    },
+    {
+      "id": "seed-2-2-turbo",
+      "name": "Seed 2.2 Turbo",
+      "provider": "ByteDance",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 1048576,
+      "maxOutput": 262144,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.45,
+        "output": 2.24
+      },
+      "cutoff": "2026-08",
+      "speed": 41,
+      "scores": {},
+      "tags": [
+        "fast",
+        "cheap",
+        "agentic-coding",
+        "multimodal",
+        "audio",
+        "long-context",
+        "computer-use"
+      ],
+      "url": "https://www.volcengine.com/docs/82379/1330310"
+    },
+    {
+      "id": "fugu-max-v2",
+      "name": "Fugu Max v2",
+      "provider": "Sakana AI",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 1000000,
+      "maxOutput": 1000000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 1,
+        "output": 4.5
+      },
+      "cutoff": "2026-08",
+      "speed": 62,
+      "scores": {},
+      "tags": [
+        "workhorse",
+        "agentic-coding",
+        "reasoning",
+        "long-context"
+      ],
+      "url": "https://sakana.ai/sakana-code-release/"
+    },
+    {
+      "id": "mai-thinking-1",
+      "name": "MAI-Thinking-1",
+      "provider": "Microsoft",
+      "released": "2026-08",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 256000,
+      "maxOutput": 64000,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 2,
+        "output": 8
+      },
+      "cutoff": "2026-01",
+      "speed": 60,
+      "scores": {
+        "swebench": 73.5,
+        "swebenchPro": 52.8,
+        "aime": 97
+      },
+      "tags": [
+        "reasoning",
+        "agentic-coding",
+        "moe",
+        "enterprise"
+      ],
+      "url": "https://microsoft.ai/news/introducing-mai-thinking-1/"
+    },
+    {
+      "id": "grok-4-3",
+      "name": "Grok 4.3",
+      "provider": "xAI",
+      "released": "2026-04",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 1000000,
+      "maxOutput": 30000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 1.25,
+        "output": 2.5
+      },
+      "cutoff": "2025-09",
+      "speed": 75,
+      "scores": {},
+      "tags": [
+        "agentic-coding",
+        "reasoning",
+        "cheap",
+        "long-context"
+      ],
+      "url": "https://docs.x.ai/developers/models/grok-4.3"
     }
   ]
 }

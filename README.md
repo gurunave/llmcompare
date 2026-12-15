@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 259 models across 58 providers — 167 of them open-weights,
+speed and context, for 263 models across 58 providers — 167 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 259 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 263 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -494,6 +494,44 @@ abliterated Kimi K3.1 Pro; Kling 4.0 video and image models; and Nemotron 3.5
 Bolt 74B-A9B, which is still unverified. `api-docs.deepseek.com` and
 `openrouter.ai` were blocked by the egress proxy, so specs come from the
 models.dev registry on GitHub and search summaries of DeepSeek's release note.
+
+`seed-2-2-turbo` (ByteDance), `fugu-max-v2` (Sakana AI), `mai-thinking-1`
+(Microsoft) and `grok-4-3` (xAI) were added 2026-12-15. Seed 2.2 Turbo
+(released 2026-12-15, API ID `doubao-seed-2-2-turbo-261215`) adds audio input
+to text, image and video, with a 1,048,576-token window and 262,144 output.
+`pricing` is Volcengine Ark's CNY 3 / 15 list rate converted at 6.70, since no
+BytePlus USD rate is listed yet. No scores are recorded, and `cutoff` and
+`speed` are estimates. Press coverage so far only describes a "Seed 2.2
+Preview" in the Doubao app, so the specs rest on the registry's reading of
+Ark's model list and release note. Fugu Max v2 (released 2026-12-15) is
+Sakana's orchestration model and the default in its open-source Sakana Code
+agent. `pricing` is the $1 / $4.50 list rate (cached input $0.10), down from
+$2 / $6 on `fugu-max`, whose API alias now routes to v2. `maxOutput` is the
+1M shared limit Sakana's API lists. No scores are recorded: its Terminal-Bench
+4.0 (72.2), DeepSWE (85.0) and SWE-Atlas figures are on evals not tracked
+here, and its τ³-Banking figure (52.9) sits well above the published
+leaderboard range this catalog uses, so it was left out rather than mixed in.
+`cutoff` and `speed` are carried over from `fugu-max` as estimates.
+MAI-Thinking-1 is a missed entry: Microsoft AI's first reasoning model, in
+public preview on Foundry since 2026-08-12. It is a sparse MoE with 35B active
+and about 1T total parameters, but it is hosted-only, so `params` stays null.
+It is text-only, with a 256K token budget and 64K output, and `pricing` is the
+$2 / $8 Foundry rate. `swebench` (73.5), `swebenchPro` (52.8) and `aime` (97.0,
+AIME 2025; 94.5 on AIME 2026) are Microsoft-reported figures read from
+secondary trackers. Its Terminal-Bench 2.0 score (46) is on the older revision
+and is not recorded. `cutoff` (not published) and `speed` are estimates. Grok
+4.3 is also a missed entry, released 2026-04-17 and still served by xAI and
+Azure: 1M context, 30K output, $1.25 / $2.50 (double past 200K prompt tokens).
+No scores are recorded, because its Artificial Analysis figures (Intelligence
+Index 53, GDPval-AA 1500) are on the versions before the ones tracked here.
+`cutoff` and `speed` are estimates. Also seen but left out this pass:
+QuiverAI's Arrow 2.5 and Arrow 2.5 Telos (SVG generation models); GLM-5.2 Fast
+Preview (a host speed tier of `glm-5-2`); OrcaCyber Flash 1214 (a reseller
+build of `deepseek-v4-1-flash-1214`); Perplexity's pplx-decider-v1.3 and other
+decision models; Lyria 4, Gemini Transcribe 1 and Gemini Robotics ER 2
+Streaming; NVIDIA's Kumo-Labs TLP tabular model; and Nemotron 3.5 Bolt
+74B-A9B, which is still unverified. Specs come from the models.dev registry on
+GitHub plus web search summaries; no vendor page was opened directly.
 
 ## Design notes
 
