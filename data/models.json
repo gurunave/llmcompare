@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-15",
+    "lastReviewed": "2026-12-16",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -9129,6 +9129,76 @@
         "long-context"
       ],
       "url": "https://docs.x.ai/developers/models/grok-4.3"
+    },
+    {
+      "id": "bienenelfe-mini",
+      "name": "Bienenelfe-Mini",
+      "provider": "Aleph Alpha",
+      "released": "2026-12",
+      "license": "open",
+      "params": 11.9,
+      "localTier": "laptop",
+      "context": 262144,
+      "maxOutput": 32768,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-03",
+      "speed": 200,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "moe",
+        "european",
+        "multilingual",
+        "research",
+        "efficient",
+        "small",
+        "laptop",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini"
+    },
+    {
+      "id": "zaya1-5-8b-diffusion",
+      "name": "ZAYA1.5-8B-Diffusion",
+      "provider": "Zyphra",
+      "released": "2026-12",
+      "license": "open",
+      "params": 9.5,
+      "localTier": "laptop",
+      "context": 131072,
+      "maxOutput": 32768,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "cutoff": "2026-03",
+      "speed": 250,
+      "scores": {
+        "swebench": 61.1
+      },
+      "tags": [
+        "open-weights",
+        "moe",
+        "coding",
+        "agentic-coding",
+        "efficient",
+        "fast",
+        "small",
+        "laptop",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion"
     }
   ]
 }
