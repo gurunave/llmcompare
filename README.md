@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 265 models across 59 providers — 169 of them open-weights,
+speed and context, for 271 models across 61 providers — 172 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 265 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 271 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -569,6 +569,60 @@ registry check used the models.dev repository on GitHub. `aleph-alpha.com`,
 `huggingface.co` and the release trackers were blocked by the egress proxy, so
 both entries rest on web search summaries of secondary coverage, and no
 vendor page or model card was opened directly.
+
+`mistral-5-flash` and `mistral-5-nano` (Mistral), `sensenova-6-9-flash`
+(SenseTime), `gemini-live-1` (Google), `nemotron-3-ultra-550b` (NVIDIA) and
+`glimpse-1-0` (Elorian Labs) were added 2026-12-17. Mistral 5 Flash and Mistral
+5 Nano (both released 2026-12-17) are open-weight preview MoEs with text and
+image input and a 1,048,576-token window: Flash is 422.1B total / 24.1B active,
+Nano 95.2B total / 6.7B active (one H100, per Mistral). The weights sit on
+Hugging Face under the NemoChonk repo names, licensed under Mistral's "5
+Ecosystem Open-Weight License", a modified MIT that asks organizations above
+$1B annual revenue for a separate agreement; `license` is `open` on that
+basis. `pricing` is Mistral's list rate ($0.21 / $0.60 for Flash, $0.105 /
+$0.30 for Nano); the half-price figures some listings show are OpenRouter's
+introductory discount. `maxOutput` (262,144) is the cap on OpenRouter's
+Mistral-served endpoint, since Mistral publishes none. No scores are recorded:
+the model card's Artificial Analysis Intelligence Index figures (40.4 and
+35.7) sit in a table that gives GLM-5.3 31.3 against the 60 recorded here, so
+they are on a different index version, and its Terminal-Bench 4.1, Coding
+Agent Index, CritPt and HLE-Diamond rows are not tracked. `cutoff` (not
+published) and `speed` are estimates. SenseNova 6.9 Flash (released
+2026-12-14, missed) is the first catalogued model from SenseTime, a new
+provider: hosted-only, text and image input, 1,048,576 context and 393,216
+output per the host's model list. `pricing` is the $0.15 / $0.60 SenseTime
+quotes in its English announcement (CNY 1 / 4 in the Chinese one). Its
+benchmark claims (DeepSWE, AutomationBench, WorkBuddyBench) are SenseTime's
+own on evals not tracked here, so no scores are recorded; `cutoff` and `speed`
+are estimates. Gemini Live 1 (generally available 2026-12-16) is the
+production realtime speech-to-speech model in the Live API, catalogued the
+same way as `gemini-4-live`: 131,072 input / 65,536 output tokens and the
+text rate of $0.75 / $4.50 as `pricing` (audio is $3 / $12). No scores are
+recorded, and `cutoff` and `speed` are carried over from `gemini-4-live` as
+estimates. Nemotron 3 Ultra 550B is a missed entry, released 2026-06-04:
+NVIDIA's largest open-weight Nemotron 3, a 550B MoE with 55B active, text-only,
+1M context and 128K output. Its scores are NVIDIA-reported from the model
+card: `swebench` 70.7, `terminalBench2` 56.4 (Terminal-Bench 2.1),
+`livecodebench` 89.0 (v6), `gpqa` 87.0, `hle` 26.7 (no tools) and `mmluPro`
+86.8. Its GDPval figure (46.7% wins or ties) is not on the Elo scale used
+here and is left out. `pricing` is the $0.30 / $1.20 OpenRouter lists; Baseten
+charges $0.60 / $2.40. `cutoff` is the published pre-training cutoff, and
+`speed` is an estimate. Glimpse 1.0 is also a missed entry, released
+2026-10-16 and the first catalogued model from Elorian Labs, a new provider:
+a hosted research-preview visual reasoning model over images and video,
+post-trained on an unnamed open-weights base, with no weights released.
+`context` (262,144) is Together's limit, `maxOutput` (256,000) is OpenRouter's
+listing, and `pricing` is the $0.60 / $3 Together rate. No scores are
+recorded, and `cutoff` and `speed` are estimates. None of the six has an
+`arch` entry. Also seen but left out this pass: Gemini Live Duplex 1 (billed
+per session minute, and reported by one source only); Gemini Titanium, a
+restricted cyber-defense model reported by a single page; TypeSafe's Jev 1.16
+and LangChain's Raven 1 (decision models with no generated text); Muse Image
+2.0, Muse Video 2.0, MAI-Image-2.7 and QuiverAI's Arrow 2 models (image, video
+and SVG generation); Qwen3.7 Plus and Max (older hosted tiers); PRATHAM, an
+Indian Army model with no public specs; and Nemotron 3.5 Bolt 74B-A9B, which
+is still unverified. Specs come from the models.dev registry on GitHub plus
+web search summaries; no vendor page or model card was opened directly.
 
 ## Design notes
 

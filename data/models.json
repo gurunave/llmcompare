@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-16",
+    "lastReviewed": "2026-12-17",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -9199,6 +9199,209 @@
         "self-host"
       ],
       "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion"
+    },
+    {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "provider": "Mistral",
+      "released": "2026-12",
+      "license": "open",
+      "params": 422,
+      "localTier": "cluster",
+      "context": 1048576,
+      "maxOutput": 262144,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.21,
+        "output": 0.6
+      },
+      "cutoff": "2026-06",
+      "speed": 150,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "moe",
+        "european",
+        "multimodal",
+        "agentic-coding",
+        "long-context",
+        "cheap",
+        "preview",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    },
+    {
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "provider": "Mistral",
+      "released": "2026-12",
+      "license": "open",
+      "params": 95.2,
+      "localTier": "server",
+      "context": 1048576,
+      "maxOutput": 262144,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.105,
+        "output": 0.3
+      },
+      "cutoff": "2026-06",
+      "speed": 250,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "moe",
+        "european",
+        "multimodal",
+        "long-context",
+        "cheap",
+        "fast",
+        "efficient",
+        "preview",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    {
+      "id": "sensenova-6-9-flash",
+      "name": "SenseNova 6.9 Flash",
+      "provider": "SenseTime",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 1048576,
+      "maxOutput": 393216,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.6
+      },
+      "cutoff": "2026-06",
+      "speed": 150,
+      "scores": {},
+      "tags": [
+        "multimodal",
+        "agentic",
+        "long-context",
+        "cheap",
+        "high-volume"
+      ],
+      "url": "https://www.sensetime.com/en/news/sensenova-6-9-flash-20261216-1725"
+    },
+    {
+      "id": "gemini-live-1",
+      "name": "Gemini Live 1",
+      "provider": "Google",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 131072,
+      "maxOutput": 65536,
+      "modalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.75,
+        "output": 4.5
+      },
+      "cutoff": "2026-01",
+      "speed": 150,
+      "scores": {},
+      "tags": [
+        "multimodal",
+        "audio",
+        "voice",
+        "realtime"
+      ],
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-live-1"
+    },
+    {
+      "id": "nemotron-3-ultra-550b",
+      "name": "Nemotron 3 Ultra 550B",
+      "provider": "NVIDIA",
+      "released": "2026-06",
+      "license": "open",
+      "params": 550,
+      "localTier": "cluster",
+      "context": 1000000,
+      "maxOutput": 128000,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2
+      },
+      "cutoff": "2025-09",
+      "speed": 80,
+      "scores": {
+        "terminalBench2": 56.4,
+        "livecodebench": 89.0,
+        "swebench": 70.7,
+        "hle": 26.7,
+        "gpqa": 87.0,
+        "mmluPro": 86.8
+      },
+      "tags": [
+        "open-weights",
+        "moe",
+        "reasoning",
+        "agentic-coding",
+        "long-context",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+    },
+    {
+      "id": "glimpse-1-0",
+      "name": "Glimpse 1.0",
+      "provider": "Elorian Labs",
+      "released": "2026-10",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 262144,
+      "maxOutput": 256000,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.6,
+        "output": 3
+      },
+      "cutoff": "2026-03",
+      "speed": 80,
+      "scores": {},
+      "tags": [
+        "multimodal",
+        "vision",
+        "reasoning",
+        "preview"
+      ],
+      "url": "https://elorian.ai/blog/introducing-glimpse"
     }
   ]
 }
