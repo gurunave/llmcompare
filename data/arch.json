@@ -958,5 +958,41 @@
     "slidingWindow": null,
     "globalEvery": null,
     "source": "estimated"
+  },
+  "smaug-flash": {
+    "layers": 48,
+    "kvLayers": 48,
+    "kvHeads": null,
+    "headDim": null,
+    "attn": "mla",
+    "kvLatentDim": 576,
+    "activeParams": 24,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "estimated"
+  },
+  "whittle-9b": {
+    "layers": 32,
+    "kvLayers": 8,
+    "kvHeads": 4,
+    "headDim": 256,
+    "attn": "hybrid",
+    "kvLatentDim": null,
+    "activeParams": null,
+    "slidingWindow": null,
+    "globalEvery": 4,
+    "source": "estimated"
+  },
+  "visionpsy2-850m": {
+    "layers": 24,
+    "kvLayers": 6,
+    "kvHeads": 2,
+    "headDim": 256,
+    "attn": "hybrid",
+    "kvLatentDim": null,
+    "activeParams": null,
+    "slidingWindow": null,
+    "globalEvery": 4,
+    "source": "estimated"
   }
 }

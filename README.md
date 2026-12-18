@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 271 models across 61 providers — 172 of them open-weights,
+speed and context, for 276 models across 64 providers — 175 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 271 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 276 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -623,6 +623,41 @@ and SVG generation); Qwen3.7 Plus and Max (older hosted tiers); PRATHAM, an
 Indian Army model with no public specs; and Nemotron 3.5 Bolt 74B-A9B, which
 is still unverified. Specs come from the models.dev registry on GitHub plus
 web search summaries; no vendor page or model card was opened directly.
+
+`gemini-helium` (Google), `coze-2-2-turbo` (ByteDance), `smaug-flash`
+(Abacus.AI), `whittle-9b` (Literal Labs) and `visionpsy2-850m` (Tether) were
+added 2026-12-18. Gemini Helium (GA 2026-12-18) succeeds Gemini 4 Hydrogen as
+Google's fast, high-volume model: text, image, audio, video and PDF in, text
+out, 1,048,576 context, 65,536 output per request, five thinking levels, and
+the same $1.50 / $7.50 list price as Hydrogen. No scores are recorded: Google's
+chart reports Terminal-Bench 4.1, HLE-Diamond, AutomationBench, Code Arena
+WebDev and an Artificial Analysis Index on v5.1, none of which match the
+versions tracked here. `cutoff` (not published) and `speed` are carried over
+from `gemini-4-hydrogen` as estimates. Coze 2.2 Turbo (announced 2026-12-16 at
+Volcengine FORCE, missed) is the first Coze-series model, hosted on Ark:
+1,048,576 context, 262,144 output, text/image/audio/video in; `pricing` is the
+CNY 3 / 15 list rate converted at 6.713 per USD, and `cutoff` and `speed` are
+carried over from `seed-2-2-turbo` as estimates. Smaug Flash (released
+2026-09-10, missed) is Abacus.AI's MIT-licensed agentic-coding fine-tune of
+DeepSeek-V4-Flash-0731; `params` (284) and the `arch` entry (`estimated`) are
+the base model's, since a third-party listing's 304B could not be checked
+against the card. `maxOutput` is the card's 384K recommendation and `pricing`
+is Abacus.AI's $0.10 / $0.40. Its DeepSWE, AutomationBench, NL2Repo and
+LiveBench figures are not tracked here. Whittle 9B (released 2026-12-01,
+missed) is a ternary-weight build of Qwen3.5-9B with an optional vision tower,
+262,144 context and 81,920 output; it is gated under the Literal Labs
+Non-Production Licence, so it carries the `non-commercial` tag. VisionPsy2-850M
+(released 2026-12-03, missed) is Tether's Apache-2.0 on-device VLM fine-tuned
+from Qwen3.5-0.8B, non-thinking, 131,072 context. Both are local-only (`pricing`
+0 / 0), and their `arch` entries are scaled from the Qwen3.5 hybrid layout and
+marked `estimated`; `cutoff` and `speed` are estimates. Held back this pass:
+Meituan's LongCat-2.6-Flash-Preview (2026-12-18; no per-token price published
+yet), Nex AGI's Nex-IC (a chip-design fine-tune whose modalities and base
+conflict between sources). Left out: GPT-Live 1.2 and StepAudio 3 Chat
+(realtime/speech models with no published token limits), Seedance 2.6 (video
+generation), and GLM 5.3 Flash Cybersecurity (a reseller fine-tune).
+`blog.google` and `huggingface.co` were blocked by the egress proxy, so specs
+come from the models.dev registry on GitHub plus web search summaries.
 
 ## Design notes
 
