@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-18",
+    "lastReviewed": "2026-12-19",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -9569,6 +9569,110 @@
         "self-host"
       ],
       "url": "https://huggingface.co/qvac/VisionPsy2-850M"
+    },
+    {
+      "id": "muse-glimmer-1-5",
+      "name": "Muse Glimmer 1.5",
+      "provider": "Meta",
+      "released": "2026-12",
+      "license": "open",
+      "params": 29.6,
+      "localTier": "workstation",
+      "context": 1048576,
+      "maxOutput": 1048576,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2
+      },
+      "cutoff": "2026-02",
+      "speed": 200,
+      "scores": {},
+      "tags": [
+        "open-weights",
+        "self-host",
+        "multimodal",
+        "agentic-coding",
+        "long-context",
+        "distilled",
+        "workstation"
+      ],
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+    },
+    {
+      "id": "affine-i-9b",
+      "name": "Affine-I-9B",
+      "provider": "Affine",
+      "released": "2026-12",
+      "license": "open",
+      "params": 9,
+      "localTier": "laptop",
+      "context": 262144,
+      "maxOutput": 81920,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.03,
+        "output": 0.12
+      },
+      "cutoff": "2025-12",
+      "speed": 80,
+      "scores": {
+        "swebench": 70.1,
+        "terminalBench2": 60.2,
+        "gpqa": 81.4,
+        "aime": 90.8
+      },
+      "tags": [
+        "open-weights",
+        "small",
+        "agentic-coding",
+        "reasoning",
+        "cheap",
+        "laptop",
+        "self-host"
+      ],
+      "url": "https://huggingface.co/affine-sn120/Affine-I-9B"
+    },
+    {
+      "id": "orion-plus-27-1",
+      "name": "Orion Plus 27.1",
+      "provider": "Substrate AI",
+      "released": "2026-12",
+      "license": "proprietary",
+      "params": null,
+      "localTier": null,
+      "context": 1048576,
+      "maxOutput": 32768,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.055,
+        "output": 0.332
+      },
+      "cutoff": "2026-06",
+      "speed": 120,
+      "scores": {},
+      "tags": [
+        "european",
+        "high-volume",
+        "cheap",
+        "long-context",
+        "multimodal",
+        "efficient"
+      ],
+      "url": "https://docs.serenityedge.ai/docs/models"
     }
   ]
 }

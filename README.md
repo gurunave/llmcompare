@@ -1,7 +1,7 @@
 # LLM Compare
 
 A visual side-by-side comparison of large language models — capability, price,
-speed and context, for 276 models across 64 providers — 175 of them open-weights,
+speed and context, for 279 models across 66 providers — 177 of them open-weights,
 from cluster-scale MoEs down to models that fit on a laptop.
 
 Everything is driven by one bundled file — `data/models.json` — so there are no API
@@ -16,7 +16,7 @@ visitor's own email client.
 | `/` | Browse: cost-vs-capability scatter over the whole catalog — either axis can be reframed onto any other metric (prices, individual benchmarks, speed, context, parameters) and reset back — plus a sortable, filterable table. Selection happens here. |
 | `/timeline` | Release dates across the catalog, in three views: a release-date-vs-score scatter (capability index by default, reframeable onto any category or individual benchmark), a reverse-chronological feed grouped by month, and a sortable table — one shared search/provider/licence filter across all three. |
 | `/compare` | The selection side by side: capability radar, benchmark bars with a leaderboard mode, and a spec table marking the best value per row. |
-| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 276 statically generated pages. |
+| `/models/[id]` | One page per model — headline stats, its own radar and benchmark bars, full specs, and the closest alternatives by price and capability. 279 statically generated pages. |
 | `/recommend` | Four questions about task, budget, deployment target and context; hard constraints filter, cost and speed preferences rank. |
 | `/hardware` | Pick a GPU, Mac, DGX node or custom rig from a searchable list (DGX Spark by default), a context length and how many people use it at once; every open-weight model is sized against it — weights, KV cache and overhead — showing what fits, at which quantization, and an estimated decode speed per user, in a table that sorts by capability, speed, footprint or size and filters by provider, speed, headroom, reasoning and image input. The footprint plot's capability axis can be reframed onto any single benchmark. |
 | `/coverage` | Data coverage: how much of the catalog is actually measured. Headline density (published figures against every figure that could exist), then three views — every benchmark with the share of models reporting it and, expanded, the named lists of who does and does not; every model with the count and share of benchmarks it publishes; and a models × benchmarks matrix where a filled square is a published figure. Provider, category and tier filters narrow both pools, and every number is recomputed over what is left. |
@@ -658,6 +658,38 @@ conflict between sources). Left out: GPT-Live 1.2 and StepAudio 3 Chat
 generation), and GLM 5.3 Flash Cybersecurity (a reseller fine-tune).
 `blog.google` and `huggingface.co` were blocked by the egress proxy, so specs
 come from the models.dev registry on GitHub plus web search summaries.
+
+`muse-glimmer-1-5` (Meta), `affine-i-9b` (Affine) and `orion-plus-27-1`
+(Substrate AI) were added 2026-12-19. Muse Glimmer 1.5 (released 2026-12-18)
+is Meta's Apache-2.0, ~29.6B dense open-weight multimodal model distilled from
+Muse Wonder: text, image and video in, 1,048,576 context, reasoning effort up
+to xhigh, cutoff 2026-02. Meta publishes no separate output cap, so `maxOutput`
+equals the context, as in the registry. `pricing` is the $0.30 / $1.20 charged
+by OpenRouter, Vercel AI Gateway, Kilo and NanoGPT (Meta does not host it).
+No scores are recorded: the card reports MMMU-Pro, OSWorld 2.1, Terminal-Bench
+4.1, HLE-Diamond, DeepSWE and an Artificial Analysis Index v5.0.2, none of which
+match the versions tracked here. Its `arch` entry is copied from
+`muse-glimmer-30b` and marked `estimated`; `speed` is an estimate.
+Affine-I-9B (released 2026-12-18) is an MIT-licensed 9B reasoning model trained
+by Bittensor Subnet 120 miners from MiMo-V2.6-Distill-Qwen-9B (a Qwen3.5-9B
+SFT): 262,144 context, 81,920 output (the card's largest recommended budget),
+vision encoder retained. Its SWE-bench Verified 70.1, Terminal-Bench 2.1 60.2,
+GPQA Diamond 81.4 and AIME 2026 90.8 are vendor-reported and unusually high for
+its size. `pricing` is Chutes' $0.03 / $0.12; `cutoff`, `speed` and the `arch`
+entry (Qwen3.5-9B layout, `estimated`) are estimates. Orion Plus 27.1 (preview
+2026-12-09, GA 2026-12-18) is Substrate AI's proprietary Orion chat and vision
+model served on its Serenity Edge platform: 1,048,576 context, 32,768 output,
+reasoning levels none to xhigh. `pricing` is Cortecs' EUR 0.051 / 0.31 list
+rate converted at 1.0704 USD per EUR; no cutoff is published, so `cutoff` and
+`speed` are estimates. Held back this pass: Prime Intellect's INTELLECT-4
+(2026-12-19; on OpenRouter at $0.10 / $0.40 with 1M context, but parameters,
+licence and base model could not be confirmed) and LongCat-2.6-Flash-Preview
+(still no per-token price). Left out: Xiaomi's MiMo-V2.6-Pro-MOPD and
+MiMo-V2.6-Flash-MOPD (post-training checkpoint revisions of the existing
+`mimo-v2-6-pro` and `mimo-v2-6-flash` entries) and TypeSafe's Jev 1.16 (a
+decision model with no generated text). `research.meta.ai`, `huggingface.co`
+and `primeintellect.ai` were blocked by the egress proxy, so specs come from
+the models.dev registry on GitHub plus web search summaries.
 
 ## Design notes
 
