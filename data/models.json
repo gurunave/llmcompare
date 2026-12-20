@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastReviewed": "2026-12-19",
+    "lastReviewed": "2026-12-20",
     "priceUnit": "USD per 1M tokens",
     "disclaimer": "Figures are approximate and community-reported. Pricing and benchmark scores change constantly - verify against the provider's own documentation before making a purchasing decision. An absent score means 'not published or not comparably measured', not zero, and benchmark coverage is far thinner on the newer evaluations than on the retired ones.",
     "benchmarks": [
@@ -9673,6 +9673,38 @@
         "efficient"
       ],
       "url": "https://docs.serenityedge.ai/docs/models"
+    },
+    {
+      "id": "intellect-4",
+      "name": "INTELLECT-4",
+      "provider": "Prime Intellect",
+      "released": "2026-12",
+      "license": "open",
+      "params": 284,
+      "localTier": "cluster",
+      "context": 1048576,
+      "maxOutput": 131072,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "pricing": {
+        "input": 0.1,
+        "output": 0.4
+      },
+      "cutoff": "2026-04",
+      "speed": 120,
+      "scores": {
+        "terminalBench2": 81.0
+      },
+      "tags": [
+        "open-weights",
+        "agentic-coding",
+        "reasoning",
+        "cheap",
+        "long-context"
+      ],
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
     }
   ]
 }

@@ -1018,5 +1018,17 @@
     "slidingWindow": null,
     "globalEvery": 4,
     "source": "estimated"
+  },
+  "intellect-4": {
+    "layers": 48,
+    "kvLayers": 48,
+    "kvHeads": null,
+    "headDim": null,
+    "attn": "mla",
+    "kvLatentDim": 576,
+    "activeParams": 13,
+    "slidingWindow": null,
+    "globalEvery": null,
+    "source": "estimated"
   }
 }
